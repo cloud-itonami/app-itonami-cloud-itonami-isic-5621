@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  coordinateSupplyOrder,
-  flagFoodSafetyConcern,
-  logCateringOrderRecord,
-  recordGovernorDecision,
-  scheduleCateringEvent,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CateringEventSchedule,
-  CateringOrderRecord,
-  FoodSafetyConcern,
-  GovernorDecision,
-  SupplyOrder,
+  RepositoryAnchor,
+  Isic5621ConceptNode,
+  Isic5621CrosswalkEdge,
+  Isic5621Receipt,
+  Isic5621SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
