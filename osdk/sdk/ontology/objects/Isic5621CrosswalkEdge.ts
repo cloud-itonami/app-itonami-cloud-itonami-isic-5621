@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CateringEventSchedule } from './CateringEventSchedule.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isic5621ConceptNode } from './Isic5621ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CateringOrderRecord {
+export namespace Isic5621CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestCount'
-    | 'isVerified'
-    | 'menuTier'
-    | 'orderCode'
-    | 'registeredAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly eventSchedules: CateringEventSchedule.ObjectSet;
-    readonly governingDecision: $SingleLinkAccessor<GovernorDecision>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5621ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace CateringOrderRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace CateringOrderRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GuestCount'
+     *   display name: 'MappingRelation'
      */
-    readonly guestCount: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MenuTier'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly menuTier: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'TargetConceptCode'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CateringOrderRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CateringOrderRecord, CateringOrderRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5621CrosswalkEdge, Isic5621CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CateringOrderRecord.Props = keyof CateringOrderRecord.Props,
-  > = $Osdk.Instance<CateringOrderRecord, OPTIONS, K>;
+    K extends keyof Isic5621CrosswalkEdge.Props = keyof Isic5621CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5621CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CateringOrderRecord.Props = keyof CateringOrderRecord.Props,
+    K extends keyof Isic5621CrosswalkEdge.Props = keyof Isic5621CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CateringOrderRecord extends $ObjectTypeDefinition {
+export interface Isic5621CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CateringOrderRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5621CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CateringOrderRecord.ObjectSet;
-    props: CateringOrderRecord.Props;
-    linksType: CateringOrderRecord.Links;
-    strictProps: CateringOrderRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CateringOrderRecord';
-    description: 'A registered and verified catering order for an event, serving as the authoritative record that the governor validates before any proposal is accepted.';
-    displayName: 'Catering Order Record';
+    objectSet: Isic5621CrosswalkEdge.ObjectSet;
+    props: Isic5621CrosswalkEdge.Props;
+    linksType: Isic5621CrosswalkEdge.Links;
+    strictProps: Isic5621CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5621CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5621 concepts to external registries.';
+    displayName: 'ISIC-5621 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface CateringOrderRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      eventSchedules: $ObjectMetadata.Link<CateringEventSchedule, true>;
-      governingDecision: $ObjectMetadata.Link<GovernorDecision, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic5621ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface CateringOrderRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface CateringOrderRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestCount'
+       *   display name: 'MappingRelation'
        */
-      guestCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MenuTier'
+       *   display name: 'RepositoryAnchorId'
        */
-      menuTier: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'TargetConceptCode'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'TargetSchemeCode'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface CateringOrderRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CateringOrderRecord';
+    rid: 'ri.Isic5621CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CateringOrderRecord = {
+export const Isic5621CrosswalkEdge = {
   type: 'object',
-  apiName: 'CateringOrderRecord',
+  apiName: 'Isic5621CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CateringOrderRecord',
+    rid: 'ri.Isic5621CrosswalkEdge',
   },
-} satisfies CateringOrderRecord & { internalDoNotUseMetadata: { rid: string } } as CateringOrderRecord;
+} satisfies Isic5621CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5621CrosswalkEdge;
